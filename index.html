@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Emeh Solomon | AI Workflow Architect & Agentic Developer</title>
+  <!-- Font Awesome 6 for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a192f 0%, #0d2b4b 100%);
+      color: #e6f1ff;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 25, 47, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #64ffda;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    nav .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav .nav-links a {
+      color: #ccd6f6;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      font-size: 1rem;
+    }
+
+    nav .nav-links a:hover {
+      color: #64ffda;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: #64ffda;
+      cursor: pointer;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* HERO with image upload */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      min-height: 100vh;
+      padding-top: 6rem;
+      text-align: center;
+    }
+
+    .hero-text {
+      flex: 1 1 400px;
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #64ffda, #57a6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text h2 {
+      font-size: 1.8rem;
+      color: #8892b0;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #a8b2d1;
+      margin-bottom: 2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid #64ffda;
+      color: #64ffda;
+      padding: 0.9rem 2.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      background: rgba(100, 255, 218, 0.15);
+    }
+
+    /* IMAGE UPLOAD BOX (extension to put your picture) */
+    .hero-image {
+      flex: 0 0 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .image-container {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #64ffda;
+      box-shadow: 0 0 35px rgba(100, 255, 218, 0.3);
+      background: #0a192f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-btn-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+
+    .upload-btn {
+      background: #112240;
+      border: 1px solid #64ffda;
+      color: #ccd6f6;
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .upload-btn i {
+      color: #64ffda;
+    }
+
+    .upload-btn:hover {
+      background: #1d3a5c;
+    }
+
+    .upload-btn-wrapper input[type=file] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* SECTION HEADINGS */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #64ffda;
+    }
+
+    /* ABOUT */
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 2 1 500px;
+      color: #a8b2d1;
+      font-size: 1.15rem;
+    }
+
+    .about-highlight {
+      background: #112240;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #ccd6f6;
+    }
+
+    .highlight-item i {
+      color: #64ffda;
+      font-size: 1.5rem;
+    }
+
+    /* TECH STACK */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .tech-card {
+      background: #112240;
+      padding: 1.4rem 0.8rem;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      color: #ccd6f6;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tech-card i {
+      font-size: 2.2rem;
+      color: #64ffda;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(100, 255, 218, 0.15);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: #112240;
+      border-radius: 12px;
+      padding: 2rem;
+      transition: 0.2s;
+      border: 1px solid #1d3a5c;
+    }
+
+    .project-card:hover {
+      border-color: #64ffda;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .project-card h3 {
+      color: #64ffda;
+      margin-bottom: 0.8rem;
+      font-size: 1.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .project-tag {
+      background: #0a192f;
+      color: #a8b2d1;
+      padding: 0.25rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* TESTIMONIALS & APPRECIATION */
+    .testimonial-carousel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .testimonial {
+      background: #112240;
+      border-radius: 12px;
+      padding: 2rem;
+      flex: 1 1 280px;
+      border-left: 4px solid #64ffda;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #ccd6f6;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      color: #64ffda;
+    }
+
+    .appreciation-section {
+      margin-top: 3rem;
+    }
+
+    .appreciation-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .appreciation-card {
+      background: #0a192f;
+      border: 1px solid #1d3a5c;
+      border-radius: 10px;
+      padding: 1.8rem;
+      flex: 1 1 250px;
+    }
+
+    .appreciation-card .quote-icon {
+      color: #64ffda;
+      font-size: 2rem;
+      opacity: 0.6;
+    }
+
+    .appreciation-card p {
+      color: #a8b2d1;
+      margin: 0.8rem 0;
+    }
+
+    .appreciation-card .name {
+      color: #64ffda;
+      font-weight: 600;
+    }
+
+    /* FOOTER / CONTACT */
+    footer {
+      background: #0a192f;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid #1d3a5c;
+      margin-top: 3rem;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      color: #ccd6f6;
+    }
+
+    .contact-info a {
+      color: #64ffda;
+      text-decoration: none;
+    }
+
+    .social-icons a {
+      color: #ccd6f6;
+      font-size: 1.6rem;
+      margin: 0 0.8rem;
+      transition: color 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: #64ffda;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      nav .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-top: 1rem;
+        background: #0a192f;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+      nav .nav-links.active {
+        display: flex;
+      }
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+      .image-container {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">Emeh Solomon</div>
+    <div class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#tech">Tech Stack</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO / HOME Section with picture upload extension -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Emeh Solomon</h1>
+      <h2>AI Workflow Architect & Agentic Developer</h2>
+      <p>I design intelligent agent systems and scalable AI workflows that drive business growth. Let's build the future, autonomously.</p>
+      <a href="#contact" class="cta-button">Hire Me</a>
+    </div>
+    <div class="hero-image">
+      <div class="image-container">
+        <!-- Default placeholder image; use the upload button below to change it -->
+        <img id="profileImage" src="newpicsss.jpg" alt="Emeh Solomon photo">
+      </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>I’m Emeh Solomon, an AI Workflow Architect with over 6 years of experience orchestrating autonomous agent systems and end-to-end machine learning pipelines. My passion lies in turning complex business problems into elegant, self-improving workflows that reduce cost and amplify human potential.</p>
+        <p>I’ve delivered agentic solutions for fintech, health-tech, and enterprise SaaS companies, combining large language models, retrieval-augmented generation (RAG), and multi-agent coordination.</p>
+        <div class="about-highlight">
+          <div class="highlight-item"><i class="fas fa-phone-alt"></i> 07067390538</div>
+          <div class="highlight-item"><i class="fas fa-envelope"></i> emehsolomon08@gmail.com</div>
+          <div class="highlight-item"><i class="fas fa-map-marker-alt"></i> Remote / Nigeria</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section id="tech">
+    <h2 class="section-title">Tech Stack & Tools</h2>
+    <div class="tech-grid">
+      <div class="tech-card"><i class="fab fa-python"></i> Python</div>
+      <div class="tech-card"><i class="fas fa-brain"></i> LangChain</div>
+      <div class="tech-card"><i class="fas fa-robot"></i> AutoGen</div>
+      <div class="tech-card"><i class="fas fa-code-branch"></i> CrewAI</div>
+      <div class="tech-card"><i class="fas fa-database"></i> Vector DBs</div>
+      <div class="tech-card"><i class="fab fa-aws"></i> AWS</div>
+      <div class="tech-card"><i class="fas fa-cloud"></i> Azure AI</div>
+      <div class="tech-card"><i class="fas fa-cubes"></i> Docker/K8s</div>
+      <div class="tech-card"><i class="fas fa-chart-line"></i> MLflow</div>
+      <div class="tech-card"><i class="fas fa-comment-dots"></i> OpenAI/Claude</div>
+      <div class="tech-card"><i class="fas fa-stream"></i> Airflow</div>
+      <div class="tech-card"><i class="fas fa-shield-alt"></i> Guardrails</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Agentic Customer Support Suite</h3>
+        <p>Multi-agent system using LangGraph & GPT-4 that autonomously handles tier‑1/tier‑2 tickets, reducing response time by 70% for a fintech startup.</p>
+        <div class="project-tags">
+          <span class="project-tag">LangGraph</span>
+          <span class="project-tag">FastAPI</span>
+          <span class="project-tag">Redis</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <h3>RAG-based Legal Document Analyzer</h3>
+        <p>Built a retrieval-augmented pipeline over 50k legal PDFs, enabling instant clause extraction with 95% accuracy for a law firm.</p>
+        <div class="project-tags">
+          <span class="project-tag">Pinecone</span>
+          <span class="project-tag">LlamaIndex</span>
+          <span class="project-tag">Streamlit</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <h3>Autonomous Data Pipeline Orchestrator</h3>
+        <p>Designed an agentic workflow that monitors, heals, and scales ETL jobs on Kubernetes, cutting manual ops by 80%.</p>
+        <div class="project-tags">
+          <span class="project-tag">Airflow</span>
+          <span class="project-tag">K8s</span>
+          <span class="project-tag">Python</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS & APPRECIATION -->
+  <section id="testimonials">
+    <h2 class="section-title">Testimonials</h2>
+    <div class="testimonial-carousel">
+      <div class="testimonial">
+        <p>"Solomon architected an AI workflow that saved our team 40+ hours per week. His understanding of agentic patterns is unmatched."</p>
+        <div class="testimonial-author">— Chidi O., CTO at FinFlow</div>
+      </div>
+      <div class="testimonial">
+        <p>"We were stunned by how quickly he delivered a production-ready multi-agent system. True professional."</p>
+        <div class="testimonial-author">— Amara E., Head of Product, HealthBridge</div>
+      </div>
+      <div class="testimonial">
+        <p>"Emeh bridges the gap between AI research and real business value. Highly recommended."</p>
+        <div class="testimonial-author">— Tunde A., VP Engineering, PayStack</div>
+      </div>
+    </div>
+
+    <!-- Appreciation from past clients -->
+    <div class="appreciation-section">
+      <h2 class="section-title" style="font-size:1.8rem;">Client Appreciation</h2>
+      <div class="appreciation-cards">
+        <div class="appreciation-card">
+          <i class="fas fa-quote-right quote-icon"></i>
+          <p>"Thank you for building our intelligent document processor. Our team now focuses on strategy, not manual data entry."</p>
+          <span class="name">- LegalAssist Inc.</span>
+        </div>
+        <div class="appreciation-card">
+          <i class="fas fa-quote-right quote-icon"></i>
+          <p>"Solomon's autonomous agent framework helped us scale customer onboarding by 300%. Forever grateful!"</p>
+          <span class="name">- EduTech Global</span>
+        </div>
+        <div class="appreciation-card">
+          <i class="fas fa-quote-right quote-icon"></i>
+          <p>"Your workflow optimization turned our data pipeline from a bottleneck into a competitive advantage."</p>
+          <span class="name">- CloudRetail Ltd.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <h2 class="section-title" style="margin-bottom:1.5rem;">Let's Connect</h2>
+    <div class="contact-info">
+      <span><i class="fas fa-phone"></i> <a href="tel:+2347067390538">07067390538</a></span>
+      <span><i class="fas fa-envelope"></i> <a href="mailto:emehsolomon08@gmail.com">emehsolomon08@gmail.com</a></span>
+      <span><i class="fab fa-linkedin"></i> <a href="#">linkedin.com/in/emehsolomon</a></span>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-medium"></i></a>
+    </div>
+    <p style="color:#8892b0; margin-top:1.2rem;">© 2025 Emeh Solomon – AI Workflow Architect</p>
+  </footer>
+
+  <!-- JavaScript for smooth scrolling, mobile menu, and image upload -->
+  <script>
+    (function() {
+      // Mobile menu toggle
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+        });
+      }
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+            // Close mobile menu after click
+            if (navLinks.classList.contains('active')) {
+              navLinks.classList.remove('active');
+            }
+          }
+        });
+      });
+
+      // Image upload extension: replace profile picture instantly
+      const imageUpload = document.getElementById('imageUpload');
+      const profileImage = document.getElementById('profileImage');
+
+      if (imageUpload && profileImage) {
+        imageUpload.addEventListener('change', function(event) {
+          const file = event.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              profileImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Optional: If the user clicks the upload button without file, nothing happens.
+    })();
+  </script>
+</body>
+</html>
